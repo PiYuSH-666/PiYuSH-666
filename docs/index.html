@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e14">
+<title>Codebase Outline • Piyush’s Engineering Lab</title>
+<meta name="description" content="Explore a JavaScript dependency graph, solve three challenges and inspect the engineering behind Piyush’s local-first architecture tool.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="assembly.js" defer></script>
+<script src="lab.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#lab">Skip to graph lab</a>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M2 7 12 2 22 7v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10"/></symbol>
+<symbol id="wire" viewBox="0 0 24 24"><path d="M2 7 12 2 22 7v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10M12 2v10l10 5m-10-5L2 17"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path d="M9 21v-3a4 4 0 0 1 1-2.5C6 15 3.5 13 3.5 9.6a6 6 0 0 1 1.6-4.1A6 6 0 0 1 5.3 2Q7 2 9 3.5a13 13 0 0 1 6 0Q17 2 18.7 2a6 6 0 0 1 .2 3.5 6 6 0 0 1 1.6 4.1c0 3.4-2.5 5.4-6.5 5.9a4 4 0 0 1 1 2.5v3M9 19c-5 1-4-3-7-3"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="mark.svg" alt="" width="33" height="33">PiYuSH-666</a>
+<nav aria-label="Main"><a href="#top" aria-current="location">Overview</a><a href="#lab">Graph lab</a><a href="#evidence">Evidence</a><a href="#about">About</a></nav>
+<a class="github" href="https://github.com/PiYuSH-666"><svg class="ic"><use href="#git"/></svg>GitHub <svg class="ic"><use href="#out"/></svg></a>
+</div></header>
+<main>
+<section class="hero wrap" aria-labelledby="headline">
+<div class="lead">
+<div class="kicker"><i></i> Engineering case study <b>/</b> 01</div>
+<h1 id="headline">Codebase<br><span>Outline</span></h1>
+<p class="tag">See what depends on what.</p>
+<p class="description">A local-first tool I built to map JavaScript and TypeScript imports, find cycles and trace the impact of a change.</p>
+<div class="actions"><a class="btn primary" href="#lab" id="explore">Explore graph <svg class="ic"><use href="#right"/></svg></a>
+<a class="btn" href="#challenge"><svg class="ic"><use href="#target"/></svg>Play challenge</a></div>
+</div>
+<div class="diagram">
+<div class="art"><svg viewBox="0 0 720 560" id="machine" role="img" aria-label="Exploded technical illustration of the source, graph and analysis layers"></svg></div>
+<div class="views" role="group" aria-label="Illustration view">
+<button data-view="split" aria-pressed="true"><svg class="ic"><use href="#layers"/></svg>Exploded</button><button data-view="joined" aria-pressed="false"><svg class="ic"><use href="#cube"/></svg>Assembled</button><button data-view="wire" aria-pressed="false"><svg class="ic"><use href="#wire"/></svg>Wireframe</button>
+</div>
+</div>
+</section>
+<div class="wrap results" aria-label="Audit results">
+<a href="#checks" data-open="testing"><strong>104<span>/104</span></strong>Tests passed</a>
+<a href="#checks" data-open="algorithm"><strong>612</strong>Graphs verified</a>
+<a href="#checks" data-open="diff"><strong>41<span>/41</span></strong>Link changes verified</a>
+<a href="#evidence"><strong>62.4<span>%</span> <svg class="ic"><use href="#right"/></svg></strong>Lower median latency</a>
+</div>
+<section class="wrap section" id="lab" aria-labelledby="lab-title">
+<div class="kicker"><i></i> 01 <b>/</b> Interactive example</div>
+<div class="row"><h2 id="lab-title">Dependency lab</h2><a class="btn" id="play" href="#challenge"><svg class="ic"><use href="#target"/></svg>Play challenge</a></div>
+<p class="sub">Try a seven-file example. Each arrow points from a file to something it imports.</p>
+<noscript>Turn on JavaScript to explore the sample graph and challenges. The audit and project notes are available below.</noscript>
+<div class="workbench">
+<div id="modes" role="group" aria-label="Analysis mode">
+<button data-mode="inspect">Inspect</button><button data-mode="impact">Impact</button><button data-mode="path">Shortest path</button><button data-mode="cycles">Cycles</button><button data-mode="diff">Compare</button>
+</div>
+<div class="desk">
+<div class="board">
+<div class="boardhead"><span class="mono" id="boardtitle">Sample / before</span><button class="reset" id="reset">Reset</button></div>
+<div id="network"><svg id="lines" aria-hidden="true"></svg><div id="nodes"></div></div>
+<div id="legend"></div>
+</div>
+<div class="inspector" id="inspector" aria-live="polite" aria-atomic="true"></div>
+</div></div>
+<div class="notes"><span>About this lab</span><p>This is a standalone teaching model. In the private app, a Web Worker reads your ZIP locally. The TypeScript compiler detects imports and preserves their line and column. Only resolved internal imports create graph links. External and unresolved references stay separate.</p></div>
+</section>
+<section class="section wrap" id="evidence" aria-labelledby="evidence-title">
+<div class="kicker"><i></i> 02 <b>/</b> Project audit</div>
+<h2 id="evidence-title">Engineering evidence</h2>
+<div class="evidence">
+<div><h3>Opening Analytics</h3>
+<p>I changed how the chart view loads so you can still see the map while the chart code arrives. I then compared two production builds on the same machine.</p>
+<p>The median fell by <strong>62.4%</strong> on a generated 5,000-file project. This measures one navigation step, and results will vary with hardware and project structure.</p></div>
+<div class="benchmark"><div class="row"><span class="mono">Click to first sector</span><span class="mono">Median · ms</span></div>
+<div class="barline">Before <strong>383.10 ms</strong></div><div class="track"><div></div></div>
+<div class="barline">After <strong>144.00 ms</strong></div><div class="track"><div></div></div>
+<details><summary>How I timed it</summary><p>Six pairs of runs alternated build order. Each used a fresh Chrome context on Windows 11 with a Core Ultra 7 155H. Timing stopped two frames after the first donut sector appeared. The synthetic graph had 10,000 links. The test excludes ZIP import and can finish before the dashboard is fully rendered.</p></details></div>
+</div>
+<div id="checks">
+<details id="algorithm"><summary><span>01</span>Can the graph results be trusted?</summary><p>I checked shortest distances, potential impact and strongly connected components against an independent Floyd–Warshall reference on 612 graphs. The set includes all 512 possible directed graphs on three vertices when self-loops are allowed. A separate traversal test goes 10,000 vertices deep.</p></details>
+<details id="testing"><summary><span>02</span>Why did a passing test suite miss a crash?</summary><p>Cancelling a large import and immediately starting another caused three crashes in eight targeted attempts. I detached stale callbacks and allowed pending worker operations to settle. All 12 follow-up stress runs passed. The underlying browser failure is still unconfirmed.</p><p>The final audit recorded 104/104 passing tests. TypeScript and the production build passed, and lint had zero errors and one existing warning.</p></details>
+<details id="diff"><summary><span>03</span>How can one fewer link hide 41 changes?</summary><p>In an audited two-ZIP comparison, 38 links became 37. Seventeen stayed, 21 disappeared and 20 were new. I verified all 41 changed links and their source positions against the corresponding project exports.</p><p>Both cyclic groups disappeared, but hotspots went from one to two. I use fan-in, fan-out and cross-folder coupling to guide investigation. A shared utility can have many importers by design.</p></details>
+<details><summary><span>04</span>What can a developer take away?</summary><p>The app exports the current map page as SVG or PNG, the full index and import evidence as JSON, and a project summary with an available map as PDF. A comparison has its own JSON and text downloads. Paths and expressions can be sensitive even when source bodies are omitted.</p></details>
+</div>
+</section>
+<section class="wrap section author" id="about" aria-labelledby="about-title">
+<div><div class="kicker"><i></i> 03 <b>/</b> About the builder</div><h2 id="about-title">I'm Piyush.</h2>
+<p>I'm a B.Tech Computer Science student. Java is my strongest language. I like turning an algorithm I can trace on paper into a tool that answers a practical question.</p>
+<a class="more" href="https://github.com/PiYuSH-666">GitHub profile <svg class="ic"><use href="#out"/></svg></a></div>
+<dl><dt>Foundations</dt><dd>Java, C, OOP, DSA, DBMS</dd><dt>Databases</dt><dd>SQL, MySQL</dd><dt>Learning</dt><dd>Spring Boot, JavaScript, TypeScript</dd><dt>Tools</dt><dd>Git, GitHub, VS Code, IntelliJ IDEA</dd><dt>AI assistance</dt><dd>OpenAI Codex, Google Antigravity</dd></dl>
+</section>
+</main>
+<footer class="wrap"><span>PiYuSH-666 &nbsp; / &nbsp; Codebase Outline · Private source</span><a href="#top">Back to top ↑</a></footer>
+</body></html>
