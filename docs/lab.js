@@ -51,7 +51,7 @@ const nodes=names.map((name,i)=>{
   $('#nodes').appendChild(b)
   return b
 })
-const colors={plain:'#677e95',active:'#5ce7fa',added:'#6ce2b7',removed:'#ffac8e'}
+const colors={plain:'#929da7',active:'#f4d03f',added:'#71dfc2',removed:'#ff9b91'}
 function snapshot(){
   const hot=new Set(),paint=new Map()
   let path=[],source=[],caption='Sample / original',legend='Imports'
@@ -171,7 +171,7 @@ function route(){
 }
 function leave(){history.replaceState(null,'','#lab');change('inspect');$('#lab').scrollIntoView()}
 function saveBadge(){
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300"><rect width="640" height="300" fill="#080d13"/><path d="M50 67H103L150 32H210L253 67H590" fill="none" stroke="#5ce7fa" stroke-width="3"/><circle cx="150" cy="32" r="8" fill="#5ce7fa"/><g font-family="monospace" fill="#5ce7fa" font-size="18"><text x="50" y="120">PIYUSH-666   /   DEPENDENCY LAB</text><text x="50" y="190" font-size="46" fill="#fff">Graph detective</text><text x="50" y="250">3/3 solved · Imports / Cycles / Paths</text></g></svg>'
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300"><rect width="640" height="300" fill="#15181b"/><path d="M50 67H103L150 32H210L253 67H590" fill="none" stroke="#f4d03f" stroke-width="3"/><circle cx="150" cy="32" r="8" fill="#f4d03f"/><g font-family="monospace" fill="#f4d03f" font-size="18"><text x="50" y="120">PIYUSH-666   /   DEPENDENCY LAB</text><text x="50" y="190" font-size="46" fill="#fff">Graph detective</text><text x="50" y="250">3/3 solved · Imports / Cycles / Paths</text></g></svg>'
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}))
   a.download='graph-detective.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
@@ -218,10 +218,10 @@ document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',(
 }))
 new ResizeObserver(()=>renderBoard()).observe($('#network'))
 function currentSection(){
-  const sections=['top','lab','evidence','about']
+  const sections=['top','screenshots','docs','lab','evidence','about']
   const atBottom=window.scrollY+innerHeight>=document.documentElement.scrollHeight-3
   const active=atBottom?'about':sections.filter(id=>$('#'+id).getBoundingClientRect().top<Math.min(190,innerHeight*.4)).pop()
-  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+  document.querySelectorAll('header nav a, header .github').forEach(a=>a.hash==='#'+active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
 }
 window.addEventListener('scroll',currentSection,{passive:true})
 draw();route();currentSection()

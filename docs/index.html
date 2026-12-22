@@ -3,57 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090e14">
-<title>Codebase Outline • Piyush’s Engineering Lab</title>
-<meta name="description" content="Explore a JavaScript dependency graph, solve three challenges and inspect the engineering behind Piyush’s local-first architecture tool.">
-<link rel="icon" href="mark.svg">
-<link rel="preload" href="fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#15181B">
+<title>Codebase Outline · Prototype | Piyush</title>
+<meta name="description" content="Codebase Outline is a prototype. The full website is coming soon. Browse screenshots, documentation and the sample graph.">
+<link rel="icon" href="outline/mark.svg">
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script src="assembly.js" defer></script>
 <script src="lab.js" defer></script>
 </head>
 <body id="top">
-<a class="skip" href="#lab">Skip to graph lab</a>
+<a class="skip" href="#screenshots">Skip to screenshots</a>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
 <defs>
 <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></symbol>
-<symbol id="layers" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
-<symbol id="cube" viewBox="0 0 24 24"><path d="M2 7 12 2 22 7v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10"/></symbol>
-<symbol id="wire" viewBox="0 0 24 24"><path d="M2 7 12 2 22 7v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10M12 2v10l10 5m-10-5L2 17"/></symbol>
 <symbol id="git" viewBox="0 0 24 24"><path d="M9 21v-3a4 4 0 0 1 1-2.5C6 15 3.5 13 3.5 9.6a6 6 0 0 1 1.6-4.1A6 6 0 0 1 5.3 2Q7 2 9 3.5a13 13 0 0 1 6 0Q17 2 18.7 2a6 6 0 0 1 .2 3.5 6 6 0 0 1 1.6 4.1c0 3.4-2.5 5.4-6.5 5.9a4 4 0 0 1 1 2.5v3M9 19c-5 1-4-3-7-3"/></symbol>
 </defs></svg>
 <header><div class="wrap bar">
-<a class="brand" href="#top"><img src="mark.svg" alt="" width="33" height="33">PiYuSH-666</a>
-<nav aria-label="Main"><a href="#top" aria-current="location">Overview</a><a href="#lab">Graph lab</a><a href="#evidence">Evidence</a><a href="#about">About</a></nav>
-<a class="github" href="https://github.com/PiYuSH-666"><svg class="ic"><use href="#git"/></svg>GitHub <svg class="ic"><use href="#out"/></svg></a>
+<a class="brand" href="#top"><img src="outline/primary.svg" alt="Codebase Outline" width="220" height="26"></a>
+<nav aria-label="Main"><a href="#top" aria-current="location">Overview</a><a href="#screenshots">Screenshots</a><a href="#docs">Documentation</a><a href="#lab">Graph lab</a></nav>
+<a class="github" href="#about">About the builder <svg class="ic"><use href="#right"/></svg></a>
 </div></header>
 <main>
 <section class="hero wrap" aria-labelledby="headline">
 <div class="lead">
-<div class="kicker"><i></i> Engineering case study <b>/</b> 01</div>
-<h1 id="headline">Codebase<br><span>Outline</span></h1>
-<p class="tag">See what depends on what.</p>
-<p class="description">A local-first tool I built to map JavaScript and TypeScript imports, find cycles and trace the impact of a change.</p>
-<div class="actions"><a class="btn primary" href="#lab" id="explore">Explore graph <svg class="ic"><use href="#right"/></svg></a>
-<a class="btn" href="#challenge"><svg class="ic"><use href="#target"/></svg>Play challenge</a></div>
+<h1 id="headline">See what<br>depends<br>on what<span>.</span></h1>
+<p class="description">This is a prototype. The full website will be released soon.</p>
+<div class="actions"><a class="btn primary" href="#screenshots">View screenshots <svg class="ic"><use href="#out"/></svg></a></div>
 </div>
 <div class="diagram">
-<div class="art"><svg viewBox="0 0 720 560" id="machine" role="img" aria-label="Exploded technical illustration of the source, graph and analysis layers"></svg></div>
-<div class="views" role="group" aria-label="Illustration view">
-<button data-view="split" aria-pressed="true"><svg class="ic"><use href="#layers"/></svg>Exploded</button><button data-view="joined" aria-pressed="false"><svg class="ic"><use href="#cube"/></svg>Assembled</button><button data-view="wire" aria-pressed="false"><svg class="ic"><use href="#wire"/></svg>Wireframe</button>
-</div>
+      <svg class="guides" viewBox="0 0 700 700" aria-hidden="true" fill="none">
+        <g stroke="currentColor" stroke-width=".9" stroke-dasharray="4 6">
+          <path d="M22 282 350 115 678 269 353 444ZM22 455 350 288 678 442 353 617Z" />
+          <path d="M97 90V553M598 134V583M350 15V691" />
+        </g>
+        <g stroke="currentColor" stroke-width="1.3">
+          <path d="M34 131h14m-7-7v14M627 106h14m-7-7v14M26 566h14m-7-7v14M632 584h14m-7-7v14" />
+        </g>
+        <g fill="var(--signal)">
+          <path d="M19 279h6v6h-6zM675 439h6v6h-6zM347 112h6v6h-6z" />
+        </g>
+      </svg>
+<img src="outline/assembly-0.webp" width="1560" height="1560" alt="Module assembly with interlocking ceramic, glass and metal layers joined by gold rails" fetchpriority="high">
 </div>
 </section>
-<div class="wrap results" aria-label="Audit results">
-<a href="#checks" data-open="testing"><strong>104<span>/104</span></strong>Tests passed</a>
-<a href="#checks" data-open="algorithm"><strong>612</strong>Graphs verified</a>
-<a href="#checks" data-open="diff"><strong>41<span>/41</span></strong>Link changes verified</a>
-<a href="#evidence"><strong>62.4<span>%</span> <svg class="ic"><use href="#right"/></svg></strong>Lower median latency</a>
-</div>
+<section class="wrap section" id="screenshots" aria-labelledby="shots-title">
+<div class="row"><h2 id="shots-title">Screenshots<span>.</span></h2><a class="more" href="#docs">Read documentation <svg class="ic"><use href="#right"/></svg></a></div>
+<p class="sub">13 captures of the TaskFlow example in Chrome. Select any image to open it at full size.</p>
+<div class="captures"><figure id="view-01-workspace">
+<a href="screenshots/01-workspace.png" aria-label="Open full-size image of architecture workspace"><img src="screenshots/01-workspace.png" alt="TaskFlow’s folder map, file tree and dependency inspector" width="1440" height="1000" loading="lazy"></a>
+<figcaption><span class="mono">FIG. 01</span><h3>Architecture workspace</h3><p>Start with Modules for a folder overview. Switch to Files for individual imports, or Focus for one file and its neighbours.</p></figcaption>
+</figure>
+<figure id="view-02-findings">
+<a href="screenshots/02-findings.png" aria-label="Open full-size image of architecture insights"><img src="screenshots/02-findings.png" alt="Findings showing 21 mapped files in 11 folders and two cyclic groups" width="1440" height="1000" loading="lazy"></a>
+<figcaption><span class="mono">FIG. 02</span><h3>Architecture Insights</h3><p>Findings groups cycles, unresolved imports and potential hotspots. Filter by path, then open a result to see its import statements.</p></figcaption>
+</figure>
+<figure id="view-03-cycle">
+<a href="screenshots/03-cycle.png" aria-label="Open full-size image of circular dependencies"><img src="screenshots/03-cycle.png" alt="Two arrows between session.js and directory.js" width="1440" height="1000" loading="lazy"></a>
+<figcaption><span class="mono">FIG. 03</span><h3>Circular dependencies</h3><p>Each file imports the other. A highlighted loop is one example within a group. Open All members to see every file in the group.</p></figcaption>
+</figure>
+<figure id="view-04a-impact-counts">
+<a href="screenshots/04a-impact-counts.png" aria-label="Open full-size image of change impact"><img src="screenshots/04a-impact-counts.png" alt="Impact counts for forms.js with five potential dependents" width="1440" height="1000" loading="lazy"></a>
+<figcaption><span class="mono">FIG. 04</span><h3>Change impact</h3><p>Three files import forms.js directly. Two more depend on it indirectly. Start testing with the direct importers.</p></figcaption>
+</figure>
+<figure id="view-04b-impact-graph">
+<a href="screenshots/04b-impact-graph.png" aria-label="Open full-size image of upstream dependents"><img src="screenshots/04b-impact-graph.png" alt="Mint paths leading from five dependents to forms.js" width="1440" height="1000" loading="lazy"></a>
+<figcaption><span class="mono">FIG. 05</span><h3>Upstream dependents</h3><p>Follow the incoming arrows back to callers. This shows where a change could matter. It cannot predict which callers will break at runtime.</p></figcaption>
+</figure>
+<figure id="view-05a-path">
+<a href="screenshots/05a-path.png" aria-label="Open full-size image of import evidence"><img src="screenshots/05a-path.png" alt="Path search from overview.js to queries.js with three source locations" width="1440" height="1000" loading="lazy"></a>
+<figcaption><span class="mono">FIG. 06</span><h3>Import evidence</h3><p>Choose a source and a destination. Inspect the line and column of each import along one shortest directed path.</p></figcaption>
+</figure>
+<figure id="view-05b-path-graph">
+<a href="screenshots/05b-path-graph.png" aria-label="Open full-size image of shortest path"><img src="screenshots/05b-path-graph.png" alt="Three gold arrows linking overview.js to queries.js" width="1440" height="1000" loading="lazy"></a>
+<figcaption><span class="mono">FIG. 07</span><h3>Shortest path</h3><p>The dashboard reaches queries.js through reporting.js and taskFeed.js. The path has three imports, even though four files appear.</p></figcaption>
+</figure>
+<figure id="view-06a-hotspot">
+<a href="screenshots/06a-hotspot.png" aria-label="Open full-size image of hotspot review"><img src="screenshots/06a-hotspot.png" alt="High fan-out for workspace.js" width="1440" height="1000" loading="lazy"></a>
+<figcaption><span class="mono">FIG. 08</span><h3>Hotspot review</h3><p>The workspace imports 12 distinct files. A coordinator can legitimately have many dependencies, so inspect its role before refactoring.</p></figcaption>
+</figure>
+<figure id="view-06b-coupling">
+<a href="screenshots/06b-coupling.png" aria-label="Open full-size image of folder coupling"><img src="screenshots/06b-coupling.png" alt="Folder list with incoming and outgoing dependencies" width="1440" height="1000" loading="lazy"></a>
+<figcaption><span class="mono">FIG. 09</span><h3>Folder coupling</h3><p>Compare folders by the files they depend on and the outside files that depend on them. The boundaries follow the archive’s directories.</p></figcaption>
+</figure>
+<figure id="view-07-comparison">
+<a href="screenshots/07-comparison.png" aria-label="Open full-size image of compare two revisions"><img src="screenshots/07-comparison.png" alt="Before and after totals for the two TaskFlow archives" width="1440" height="1000" loading="lazy"></a>
+<figcaption><span class="mono">FIG. 10</span><h3>Compare two revisions</h3><p>Internal links drop from 38 to 37. The small net difference hides 20 additions and 21 removals. Both cyclic groups disappear.</p></figcaption>
+</figure>
+<figure id="view-08a-added">
+<a href="screenshots/08a-added.png" aria-label="Open full-size image of added dependencies"><img src="screenshots/08a-added.png" alt="Solid mint links in the refactored TaskFlow version" width="1440" height="1000" loading="lazy"></a>
+<figcaption><span class="mono">FIG. 11</span><h3>Added dependencies</h3><p>Inspect added links in the later archive. Each arrow leads to the import that introduced the relationship.</p></figcaption>
+</figure>
+<figure id="view-08b-removed">
+<a href="screenshots/08b-removed.png" aria-label="Open full-size image of removed dependencies"><img src="screenshots/08b-removed.png" alt="Dashed coral links in the earlier TaskFlow version" width="1440" height="1000" loading="lazy"></a>
+<figcaption><span class="mono">FIG. 12</span><h3>Removed dependencies</h3><p>Open the earlier archive to inspect deleted relationships where their source statements still exist.</p></figcaption>
+</figure>
+<figure id="view-09-mobile" class="mobile">
+<a href="screenshots/09-mobile.png" aria-label="Open full-size image of mobile comparison"><img src="screenshots/09-mobile.png" alt="Version controls and comparison metrics on a 390-pixel viewport" width="390" height="844" loading="lazy"></a>
+<figcaption><span class="mono">FIG. 13</span><h3>Mobile comparison</h3><p>At a narrow width the version controls stack above two columns of results. This capture uses a 390 × 844 emulated Chrome viewport.</p></figcaption>
+</figure></div>
+</section>
+<section class="wrap section" id="docs" aria-labelledby="guide-title">
+<h2 id="guide-title">Documentation<span>.</span></h2>
+<p class="sub">A guide to the prototype. The public example below uses a fixed set of seven files.</p>
+<div class="guide"><article><h3><span class="mono">01 /</span> Open a project locally</h3><p>The prototype reads a JavaScript or TypeScript ZIP in a browser worker. It indexes the files without running project code, installing dependencies or sending the archive to a server. The screenshots below use two TaskFlow test archives.</p><p>Use an unencrypted ZIP up to 50 MiB compressed, 10,000 entries and 100 MiB of indexed content. Files over 2 MiB keep metadata only. Nested archives, generated folders such as dist and dependencies in node_modules are skipped.</p></article>
+<article><h3><span class="mono">02 /</span> Trace an import</h3><p>Select a file in Files and open Imports. The TypeScript compiler identifies import sites in JS, JSX, MJS, CJS, TS, TSX, MTS and CTS files. Source opens the statement. Argument selects its module name or expression.</p><p>Only resolved internal files create arrows. External packages and unresolved requests keep their own status. Dynamic expressions and bundler-specific paths can remain unresolved. The tool does not simulate a running application.</p></article>
+<article><h3><span class="mono">03 /</span> Read the map and analytics</h3><p>An arrow from A to B means A imports B. Two imports from the same file to the same target share one edge. Select it to see both source locations. In Analytics the two occurrences count separately.</p><p>Analytics covers the full index, including files outside the visible graph page. Inspect file types by count or size, check import resolution and rank files by importers, import occurrences, lines or bytes.</p></article>
+<article><h3><span class="mono">04 /</span> Investigate architecture</h3><p>In Insights, use Findings to review cyclic groups. Inside a group every file can reach every other file. A self-import also counts. Use Impact to trace potential dependents upstream, or Paths to trace a shortest route downstream.</p><p>Fan-in counts distinct importers. Fan-out counts distinct targets. Coupling measures dependencies across folder boundaries. A high count is a reason to inspect the source, not a measure of code quality.</p></article>
+<article><h3><span class="mono">05 /</span> Compare projects</h3><p>Open the earlier ZIP first. Under Insights → Compare, choose the later ZIP. Keep the enclosing folder the same because matching uses exact, case-sensitive paths. Review changes to files, links, cycles, unresolved requests and folder coupling.</p><p>Explore before opens the original project and Explore after opens the revision. A suggested rename requires identical content unique to each inventory. An edited move can appear as a removal and an addition.</p></article>
+<article><h3><span class="mono">06 /</span> Export and share results</h3><p>Export saves the current architecture page as SVG or PNG, including its highlights and off-screen nodes. PDF includes a project summary and a map when available. Project JSON includes the file index, import locations and warnings.</p><p>Compare offers a separate JSON or plain-text report for both versions. Review downloads before sharing. File names, paths and import expressions can contain sensitive information even when full file bodies are omitted.</p></article></div>
+<div class="actions"><a class="btn primary" href="#lab" id="explore">Explore graph <svg class="ic"><use href="#right"/></svg></a>
+<a class="btn" href="#challenge"><svg class="ic"><use href="#target"/></svg>Play challenge</a></div>
+</section>
 <section class="wrap section" id="lab" aria-labelledby="lab-title">
-<div class="kicker"><i></i> 01 <b>/</b> Interactive example</div>
+<div class="kicker">Interactive example</div>
 <div class="row"><h2 id="lab-title">Dependency lab</h2><a class="btn" id="play" href="#challenge"><svg class="ic"><use href="#target"/></svg>Play challenge</a></div>
 <p class="sub">Try a seven-file example. Each arrow points from a file to something it imports.</p>
 <noscript>Turn on JavaScript to explore the sample graph and challenges. The audit and project notes are available below.</noscript>
@@ -72,8 +136,14 @@
 <div class="notes"><span>About this lab</span><p>This is a standalone teaching model. In the private app, a Web Worker reads your ZIP locally. The TypeScript compiler detects imports and preserves their line and column. Only resolved internal imports create graph links. External and unresolved references stay separate.</p></div>
 </section>
 <section class="section wrap" id="evidence" aria-labelledby="evidence-title">
-<div class="kicker"><i></i> 02 <b>/</b> Project audit</div>
+<div class="kicker">Project audit</div>
 <h2 id="evidence-title">Engineering evidence</h2>
+<div class="results" aria-label="Audit results">
+<a href="#checks" data-open="testing"><strong>104<span>/104</span></strong>Tests passed</a>
+<a href="#checks" data-open="algorithm"><strong>612</strong>Graphs verified</a>
+<a href="#checks" data-open="diff"><strong>41<span>/41</span></strong>Link changes verified</a>
+<a href="#evidence"><strong>62.4<span>%</span> <svg class="ic"><use href="#right"/></svg></strong>Lower median latency</a>
+</div>
 <div class="evidence">
 <div><h3>Opening Analytics</h3>
 <p>I changed how the chart view loads so you can still see the map while the chart code arrives. I then compared two production builds on the same machine.</p>
@@ -91,11 +161,10 @@
 </div>
 </section>
 <section class="wrap section author" id="about" aria-labelledby="about-title">
-<div><div class="kicker"><i></i> 03 <b>/</b> About the builder</div><h2 id="about-title">I'm Piyush.</h2>
-<p>I'm a B.Tech Computer Science student. Java is my strongest language. I like turning an algorithm I can trace on paper into a tool that answers a practical question.</p>
+<div><div class="kicker">About the builder</div><h2 id="about-title">I'm Piyush.</h2></div>
+<div><p>I'm a B.Tech Computer Science student. I built Codebase Outline because I wanted to see how a change in one file travels through a project. I like questions I can sketch on paper and test in code.</p>
 <a class="more" href="https://github.com/PiYuSH-666">GitHub profile <svg class="ic"><use href="#out"/></svg></a></div>
-<dl><dt>Foundations</dt><dd>Java, C, OOP, DSA, DBMS</dd><dt>Databases</dt><dd>SQL, MySQL</dd><dt>Learning</dt><dd>Spring Boot, JavaScript, TypeScript</dd><dt>Tools</dt><dd>Git, GitHub, VS Code, IntelliJ IDEA</dd><dt>AI assistance</dt><dd>OpenAI Codex, Google Antigravity</dd></dl>
 </section>
 </main>
-<footer class="wrap"><span>PiYuSH-666 &nbsp; / &nbsp; Codebase Outline · Private source</span><a href="#top">Back to top ↑</a></footer>
+<footer class="wrap"><span>PiYuSH-666 &nbsp; / &nbsp; Codebase Outline · Prototype</span><a href="#top">Back to top ↑</a></footer>
 </body></html>
