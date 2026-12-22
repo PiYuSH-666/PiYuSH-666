@@ -1,52 +1,151 @@
-![PiYuSH-666 — Trace the edges. Understand the system.](assets/profile.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero.png">
+  <img src="assets/hero.gif" alt="PiYuSH-666 · B.Tech Computer Science. Trace the edges. Understand the system." width="100%">
+</picture>
 
-I'm Piyush, a B.Tech Computer Science student. **Java is my strongest language.** I like problems where a small change has consequences several steps away. That curiosity is what drew me to graph algorithms, software architecture and building tools for developers.
+<p align="center">
+  <a href="#about">About</a> &nbsp;·&nbsp;
+  <a href="#codebase-outline"><strong>Codebase Outline</strong></a> &nbsp;·&nbsp;
+  <a href="#engineering">Engineering</a> &nbsp;·&nbsp;
+  <a href="#achievements">Achievements</a> &nbsp;·&nbsp;
+  <a href="#technology-stack">Technology stack</a> &nbsp;·&nbsp;
+  <a href="#contact">Contact</a>
+</p>
+
+## About
+
+I'm Piyush, a B.Tech Computer Science student. **Java is my strongest language.** I like to draw a problem on paper, solve the smallest version, then see what happens when the input grows to thousands of files. That's how I think about algorithms and software architecture.
 
 ## Codebase Outline
 
-**Flagship project** · Local-first developer tool · Private source repository
+**Flagship project** &nbsp; / &nbsp; Local-first static analysis
 
-*If I change this file, what else should I test?*
+*If I change one file, what else should I test?*
 
-I built Codebase Outline to help answer that question. It reads a JavaScript or TypeScript project ZIP in the browser and turns imports into an interactive dependency map. A Web Worker handles indexing and static analysis. The project stays on your device.
+Codebase Outline reads a JavaScript or TypeScript project ZIP in the browser. It turns imports into an interactive map of files and modules, then lets you trace each relationship back to the exact line and column. The archive stays on your device.
 
-### What a refactor changed
+**Choose a stage to explore the analysis.**
 
-In one comparison, the number of internal dependency links fell from **38 to 37**. The diff revealed 20 additions and 21 removals. **All 41 changed links** matched the project exports, including the import locations in the corresponding versions.
+<p align="center">
+  <a href="#engineering"><img src="assets/index.png" width="32%" alt="Index — from ZIP to import records"></a>
+  <a href="#dependency-graph"><img src="assets/trace.png" width="32%" alt="Trace — try a change-impact problem"></a>
+  <a href="#architecture-review"><img src="assets/review.png" width="32%" alt="Review — compare two revisions"></a>
+</p>
 
-![Dependency comparison showing 38 links before and 37 after, with 17 retained, 21 removed and 20 added](assets/comparison.png)
+### Engineering
 
-- **Trace dependencies.** Explore modules and files, follow a shortest import path or inspect a relationship at its original line and column.
-- **Investigate circular dependencies and change impact.** I use an iterative version of Tarjan’s algorithm to find strongly connected components. Reverse traversal identifies direct and indirect dependents that may need testing. Static reachability alone cannot predict runtime breakage.
-- **Review the architecture.** Inspect coupling and hotspots, then compare two ZIPs. Added links open in the newer version and removed links in the earlier one, so both sides of a graph diff remain inspectable.
-- **Share the findings.** Export a map as SVG or PNG, download the analysis as JSON or generate a PDF report.
+I use a Web Worker to index the archive and the TypeScript Compiler API to detect imports. Only resolved internal references become graph edges. External packages and unresolved requests stay visible in the inspector.
 
-### How I checked the results
+<details>
+<summary><strong>Why two imports can produce one arrow</strong></summary>
 
-| Engineering check | Evidence from the project audit |
-| --- | --- |
-| Graph correctness | **612 graphs** checked against an independent Floyd–Warshall reference for reachability and shortest distances, including all 512 directed graphs on three vertices with self-loops allowed. |
-| Reliability | After intermittent crashes during cancellation and reimport, I changed how the worker shuts down. **12/12** stress runs passed after the fix. |
-| Repeatability | Reversing the order of files in both test archives produced identical comparison JSON, down to the source locations. |
-| Release checks | **104/104** automated tests passed. TypeScript and the production build passed. Lint reported zero errors and one existing warning. |
+When a file imports the same target twice, the map draws one directed link. Both statements keep their own source locations. This lets me count distinct dependencies for coupling while keeping every occurrence available for inspection.
 
-**Performance investigation.** I measured how long it took to open Analytics, from the click to the first chart sector plus two animation frames. I moved navigation into a React transition so the map could stay visible while the chart loaded. Median latency fell from **383.10 ms to 144.00 ms** (62.4% lower). The benchmark alternated two production builds over six pairs of Chrome runs on one machine using a generated 5,000-file project. That result applies to this navigation step and workload.
+</details>
 
-## Current focus
+### Dependency graph
 
-I'm strengthening my software engineering fundamentals by solving algorithm problems in Java and studying how architecture affects testing and maintenance. I'm learning Spring Boot for backend development, alongside JavaScript and TypeScript for full-stack work.
+**Try a change-impact problem.** Each arrow in this example means “imports.” If **D** changes, which other files would you test first? Which two form a cycle?
 
-## Technical toolkit
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/graph.png">
+  <img src="assets/graph.gif" width="100%" alt="Illustrative graph. A imports B and C. B and C import each other and D. D imports E.">
+</picture>
 
-| Area | Technologies and concepts |
-| --- | --- |
-| Programming languages | Java, C · Learning JavaScript and TypeScript |
-| Backend development | Spring Boot (learning) |
-| Database | MySQL, SQL |
-| Computer science fundamentals | Object-oriented programming, data structures and algorithms, database management systems |
-| Developer tools | Git, GitHub, Visual Studio Code, IntelliJ IDEA |
-| AI-assisted development | OpenAI Codex, Google Antigravity |
+<details>
+<summary><strong>Reveal the dependents and the shortest paths</strong></summary>
 
-## Find me
+**B and C** import D directly. **A** is two steps away, through either B or C. **E** is downstream of D, so this change-impact search never reaches it.
 
-[GitHub profile](https://github.com/PiYuSH-666) · [Personal developer portfolio](https://piyush-portfolio-vert-gamma.vercel.app/) (currently access-protected)
+For impact, I run breadth-first search backwards from D, visiting each dependent once at its shortest distance. For a shortest dependency path, I follow the arrows forwards. The tool returns one shortest route when several tie.
+
+Static reachability identifies candidates for review. It cannot predict runtime breakage.
+
+</details>
+
+<details>
+<summary><strong>Find the cycle with Tarjan’s algorithm</strong></summary>
+
+**B and C** can each reach the other. They form a strongly connected component. A reaches both, but neither can get back to A.
+
+Codebase Outline uses an iterative implementation of Tarjan’s algorithm. You can inspect every member of a cyclic group and highlight a representative loop on the map. A self-import also counts.
+
+</details>
+
+### Architecture review
+
+**One fewer link. Forty-one changes.** In a two-ZIP comparison, the total fell from 38 internal links to 37. The graph diff showed 21 removals and 20 additions.
+
+<details>
+<summary><strong>Inspect the refactor and the coupling trade-off</strong></summary>
+
+![Of 38 original links, 17 remained and 21 were removed. The next version added 20, bringing the total to 37.](assets/comparison.png)
+
+I checked all 41 changes against both project exports, including the import locations. Removed links open in the earlier archive and added links in the later one.
+
+The refactor eliminated two cyclic groups, yet the number of flagged hotspots rose from one to two. I use fan-in, fan-out and cross-folder coupling to decide what to inspect in Architecture Insights. A widely imported file can be a well-designed shared utility.
+
+</details>
+
+**Exports** &nbsp; / &nbsp; SVG and PNG for map views · JSON for the full analysis · PDF for a project report
+
+[Personal portfolio](https://piyush-portfolio-vert-gamma.vercel.app/) · Access currently protected. The source repository is private.
+
+## Achievements
+
+**Codebase Outline** &nbsp; / &nbsp; Engineering audit
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/compact.png">
+  <img src="assets/checks.png" width="100%" alt="104 of 104 automated tests passed. 612 graphs independently checked. 12 of 12 cancellation stress runs passed. 41 of 41 changed links verified. TypeScript and production build passed. Zero lint errors.">
+</picture>
+
+<details>
+<summary><strong>Graph correctness · How I checked 612 graphs independently</strong></summary>
+
+I compared the graph algorithms with a separate Floyd–Warshall implementation. The test covers all 512 directed graphs on three vertices with self-loops allowed, plus 100 larger seeded cases. The reference distances let me check mutual reachability, representative loops, shortest paths and impact depths.
+
+</details>
+
+<details>
+<summary><strong>Reliability · Why a passing suite missed a crash</strong></summary>
+
+Cancelling a large ZIP import and starting another caused three crashes in eight targeted attempts. The unchanged build also passed a full test run.
+
+I detached stale callbacks and let the worker finish pending extraction work during cancellation. All **12 follow-up stress runs** passed. The exact browser-level cause remains unconfirmed.
+
+The final audit recorded **104/104 tests passing**, a successful TypeScript check and production build, and zero lint errors with one existing warning. Reversing file order in both test archives produced identical comparison JSON.
+
+</details>
+
+### Analytics latency
+
+**383.10 ms → 144.00 ms** on a generated 5,000-file project. Median time to the first chart sector fell by **62.4%** in the controlled comparison.
+
+![Median Analytics navigation time in the paired benchmark, before and after the changes](assets/performance.png)
+
+<details>
+<summary><strong>Benchmark method · What the timer measured</strong></summary>
+
+I moved Analytics navigation into a React transition so the map could stay visible while the charts loaded. The benchmark alternated two production builds over six pairs of runs, each in a fresh Chrome context on the same Windows machine.
+
+Timing began at the click and ended two animation frames after the first donut sector appeared. The measured improvement applies to that navigation step on this workload. Import speed, total dashboard render time and performance on other machines can differ.
+
+</details>
+
+## Technology stack
+
+I'm practising algorithms in Java and studying how architecture affects testing and maintenance. My current learning focus is backend and full-stack development.
+
+| Area | Tools and foundations |
+| :--- | :--- |
+| <img src="assets/languages.svg" width="22" alt=""> **Programming languages** | Java, C · Learning JavaScript and TypeScript |
+| <img src="assets/backend.svg" width="22" alt=""> **Backend development** | Spring Boot (learning) |
+| <img src="assets/database.svg" width="22" alt=""> **Databases** | MySQL, SQL |
+| <img src="assets/foundations.svg" width="22" alt=""> **Computer science fundamentals** | Object-oriented programming, data structures and algorithms, database management systems |
+| <img src="assets/tools.svg" width="22" alt=""> **Developer tools** | Git, GitHub, VS Code, IntelliJ IDEA |
+| <img src="assets/ai.svg" width="22" alt=""> **AI-assisted development** | OpenAI Codex, Google Antigravity |
+
+## Contact
+
+[GitHub · PiYuSH-666](https://github.com/PiYuSH-666) &nbsp; / &nbsp; [Personal developer portfolio](https://piyush-portfolio-vert-gamma.vercel.app/) (access-protected) &nbsp; / &nbsp; [Back to About](#about)
